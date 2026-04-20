@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Arcade Haven | Free Online Web Games</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0f1c;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* neon / game theme */
+    :root {
+      --glow: #5f6cff;
+      --primary: #6c7aff;
+      --primary-dark: #4f5bdb;
+      --card-bg: #12172f;
+      --surface: #0f1325;
+      --border-dim: #252d48;
+      --text-muted: #9aa4bf;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* navbar */
+    .navbar {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(108, 122, 255, 0.2);
+      background: rgba(11, 15, 28, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, var(--primary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .logo i {
+      background: none;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #ccd6f6;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* hero */
+    .hero {
+      padding: 70px 0 60px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #fff, #b9c0ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+    .search-bar {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      background: var(--surface);
+      border: 1px solid var(--border-dim);
+      border-radius: 80px;
+      padding: 6px 6px 6px 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-bar input {
+      background: transparent;
+      border: none;
+      padding: 12px 0;
+      font-size: 1rem;
+      width: 100%;
+      color: white;
+      outline: none;
+    }
+    .search-bar button {
+      background: var(--primary);
+      border: none;
+      border-radius: 60px;
+      padding: 10px 22px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .search-bar button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* games grid */
+    .games-section {
+      padding: 20px 0 80px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .section-header h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+    }
+    .game-count {
+      color: var(--text-muted);
+      background: #1e243f;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+    }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border-dim);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .game-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 30px -12px rgba(108, 122, 255, 0.25);
+    }
+    .game-preview {
+      background: #0a0e1c;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border-bottom: 1px solid var(--border-dim);
+      transition: 0.2s;
+    }
+    .game-card:hover .game-preview {
+      background: #121833;
+    }
+    .game-info {
+      padding: 22px 18px 24px;
+    }
+    .game-info h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .game-info p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+    .play-btn {
+      background: rgba(108, 122, 255, 0.12);
+      border: 1px solid var(--border-dim);
+      border-radius: 40px;
+      padding: 8px 18px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #ccdcff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .play-btn i {
+      font-size: 0.8rem;
+    }
+    .game-card:hover .play-btn {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* modal for game iframe */
+    .game-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(2, 4, 12, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-content {
+      background: #0f1325;
+      border-radius: 40px;
+      width: 90%;
+      max-width: 1100px;
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--primary);
+      box-shadow: 0 30px 40px rgba(0,0,0,0.5);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      background: #0b0f1c;
+      border-bottom: 1px solid var(--border-dim);
+    }
+    .modal-header h3 {
+      font-size: 1.4rem;
+    }
+    .close-modal {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .close-modal:hover {
+      color: var(--primary);
+      transform: scale(1.1);
+    }
+    .game-iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #010101;
+    }
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 2.2rem; }
+      .modal-content { width: 95%; height: 70vh; }
+      .games-grid { gap: 18px; }
+    }
+
+    /* footer */
+    footer {
+      border-top: 1px solid var(--border-dim);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-muted);
+      margin-top: 40px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 60px;
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      background: var(--card-bg);
+      border-radius: 48px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <i class="fas fa-gamepad"></i> Arcade Haven
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#games">Games</a>
+      <a href="#"><i class="fas fa-user-astronaut"></i> Leaderboard</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container hero">
+    <h1>Play <span style="color:var(--primary);">free online games</span> instantly</h1>
+    <p>No downloads, no signups — just pure arcade fun. Click any game and play in your browser.</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search games... e.g., 'runner', 'puzzle'">
+      <button id="searchBtn"><i class="fas fa-search"></i> Find</button>
+    </div>
+  </div>
+
+  <div class="container games-section" id="games">
+    <div class="section-header">
+      <h2><i class="fas fa-crown" style="color: #f5b042;"></i> Featured Web Games</h2>
+      <span class="game-count" id="gameCounter">6 games</span>
+    </div>
+    <div id="gamesGrid" class="games-grid">
+      <!-- dynamic game cards injected via js -->
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p><i class="fas fa-dice-d6"></i> Arcade Haven — endless online web games | all games are HTML5 / JavaScript classics</p>
+    <p style="margin-top: 12px; font-size: 0.8rem;">© 2025 — instant play, no plugins required</p>
+  </div>
+</footer>
+
+<!-- Modal for game iframe -->
+<div id="gameModal" class="game-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalGameTitle">Game Title</h3>
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+    </div>
+    <iframe id="gameIframe" class="game-iframe" srcdoc="<html style='background:#0b0f1c;display:flex;align-items:center;justify-content:center;color:white;font-family:sans-serif'><body><h2>Loading game...</h2></body></html>"></iframe>
+  </div>
+</div>
+
+<script>
+  // ---------- GAME DATABASE (online web games: embeddable HTML/JS games & custom mini-games)
+  // Each game includes a playable snippet (srcdoc or embed) that works offline & fully interactive
+  const GAMES = [
+    {
+      id: 1,
+      title: "🚀 STAR RUNNER",
+      description: "Endless space runner. Press SPACE / Click to jump over obstacles!",
+      icon: "fa-solid fa-rocket",
+      category: "action",
+      embedCode: `<!DOCTYPE html><html><head><style>body{margin:0;background:#0a0f2a;display:flex;justify-content:center;align-items:center;height:100vh;font-family:monospace;color:white;text-align:center;flex-direction:column;overflow:hidden;}canvas{background:#111a2e;border-radius:20px;box-shadow:0 0 20px #5f6cff;}p{color:#aaa;}</style></head><body><canvas id='gameCanvas' width='700' height='350'></canvas><p>🕹️ SPACE or CLICK → Jump | Avoid red blocks</p><script>const canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');let score=0,gameOver=false;let player={y:250,vy:0,gravity:0.8,jumpPower:-12,size:25};let obstacles=[];let frame=0;function jump(){if(!gameOver&&player.y>=250){player.vy=player.jumpPower;}}canvas.addEventListener('click',()=>jump());document.addEventListener('keydown',(e)=>{if(e.code==='Space'){e.preventDefault();jump();}});function update(){if(gameOver)return;player.vy+=player.gravity;player.y+=player.vy;if(player.y>=250){player.y=250;player.vy=0;}if(player.y<=0){player.y=0;player.vy=0;}frame++;if(frame%80===0){obstacles.push({x:700,width:20,height:35});}for(let i=0;i<obstacles.length;i++){obstacles[i].x-=5;}obstacles=obstacles.filter(obs=>obs.x+obs.width>0);for(let obs of obstacles){if(player.y+player.size>250 && player.y<250+obs.height && obs.x<70+player.size && obs.x+obs.width>70){gameOver=true;}}score++;}function draw(){ctx.clearRect(0,0,700,350);ctx.fillStyle='#4c6ef5';ctx.fillRect(70,player.y,player.size,player.size);ctx.fillStyle='#ff4d4d';for(let obs of obstacles){ctx.fillRect(obs.x,250,obs.width,obs.height);}ctx.fillStyle='#f0f0f0';ctx.font='bold 18px monospace';ctx.fillText('Score: '+Math.floor(score/5),20,40);if(gameOver){ctx.font='bold 32px monospace';ctx.fillStyle='#ffb347';ctx.fillText('GAME OVER',220,150);ctx.font='16px monospace';ctx.fillText('Click R to restart',280,200);}}function gameLoop(){update();draw();requestAnimationFrame(gameLoop);}gameLoop();document.addEventListener('keydown',(e)=>{if(e.code==='KeyR'&&gameOver){gameOver=false;score=0;obstacles=[];player.y=250;player.vy=0;}});<\/script></body></html>`
+    },
+    {
+      id: 2,
+      title: "🧩 COLOR MATCH",
+      description: "Memory puzzle: match colors before time runs out!",
+      icon: "fa-solid fa-puzzle-piece",
+      category: "puzzle",
+      embedCode: `<!DOCTYPE html><html><head><style>body{background:#0e1122;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;margin:0;}.game{text-align:center;background:#151e2f;padding:20px;border-radius:30px;}.grid{display:grid;grid-template-columns:repeat(3,90px);gap:15px;margin:20px;}.card{height:90px;background:#2d3b5a;border-radius:20px;cursor:pointer;transition:0.1s;}.card.selected{background:#6c7aff;box-shadow:0 0 10px cyan;}.matched{background:#2e8b57;opacity:0.6;cursor:default;}p{color:white;}</style></head><body><div class='game'><h2>🎨 Color Match</h2><div class='grid' id='grid'></div><p id='status'>Find matching pairs</p><button id='reset'>New Game</button></div><script>const colors=['#ff4d4d','#4caf50','#ffc107','#6c7aff','#ff69b4','#00bcd4'];let cards=[],selectedIndex=null,lock=false,matches=0;const gridDiv=document.getElementById('grid');function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}function initGame(){let deck=[...colors,...colors];deck=shuffle(deck);cards=deck.map((color,idx)=>({color,matched:false,id:idx}));selectedIndex=null;lock=false;matches=0;document.getElementById('status').innerText='Tap a card!';render();}function render(){gridDiv.innerHTML='';cards.forEach((card,idx)=>{const cardDiv=document.createElement('div');cardDiv.className='card';if(card.matched)cardDiv.classList.add('matched');if(selectedIndex===idx)cardDiv.classList.add('selected');if(!card.matched)cardDiv.style.backgroundColor=card.color;else cardDiv.style.backgroundColor='#2e5a47';cardDiv.addEventListener('click',()=>handleCardClick(idx));gridDiv.appendChild(cardDiv);});}function handleCardClick(idx){if(lock)return;if(cards[idx].matched)return;if(selectedIndex===null){selectedIndex=idx;render();return;}const first=cards[selectedIndex];const second=cards[idx];if(first.color===second.color&&selectedIndex!==idx){first.matched=true;second.matched=true;matches++;selectedIndex=null;render();if(matches===colors.length){document.getElementById('status').innerText='✨ You win! ✨';lock=true;}}else{lock=true;document.getElementById('status').innerText='❌ No match!';setTimeout(()=>{selectedIndex=null;lock=false;render();document.getElementById('status').innerText='Keep matching!';},700);render();}}document.getElementById('reset').addEventListener('click',()=>initGame());initGame();<\/script></body></html>`
+    },
+    {
+      id: 3,
+      title: "🐍 SNAKE CLASSIC",
+      description: "Retro snake game. Arrow keys to eat and grow!",
+      icon: "fa-solid fa-arrow-up",
+      category: "arcade",
+      embedCode: `<!DOCTYPE html><html><head><style>body{background:#000;display:flex;justify-content:center;align-items:center;height:100vh;font-family:monospace;}.gameCanvas{background:#0c1020;border:2px solid #6c7aff;}</style></head><body><canvas id='snakeCanvas' width='400' height='400'></canvas><script>const canvas=document.getElementById('snakeCanvas'),ctx=canvas.getContext('2d');let snake=[{x:200,y:200},{x:180,y:200},{x:160,y:200}];let dx=20,dy=0,score=0,food={x:340,y:200},gameLoopInterval;function randomFood(){food.x=Math.floor(Math.random()*20)*20;food.y=Math.floor(Math.random()*20)*20;for(let s of snake){if(s.x===food.x&&s.y===food.y)randomFood();}}function draw(){ctx.fillStyle='#0c1020';ctx.fillRect(0,0,400,400);ctx.fillStyle='#6c7aff';for(let s of snake){ctx.fillRect(s.x,s.y,18,18);}ctx.fillStyle='#ffb347';ctx.fillRect(food.x,food.y,18,18);ctx.fillStyle='white';ctx.font='16px monospace';ctx.fillText('Score: '+score,10,30);}function update(){let head={x:snake[0].x+dx,y:snake[0].y+dy};if(head.x<0||head.x>=400||head.y<0||head.y>=400){clearInterval(gameLoopInterval);alert('Game Over! Score: '+score);document.location.reload();return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score++;randomFood();}else{snake.pop();}for(let i=1;i<snake.length;i++){if(snake[i].x===head.x&&snake[i].y===head.y){clearInterval(gameLoopInterval);alert('Game Over! Score: '+score);document.location.reload();}}}function changeDir(e){const key=e.key;if(key==='ArrowUp'&&dy===0){dx=0;dy=-20;}else if(key==='ArrowDown'&&dy===0){dx=0;dy=20;}else if(key==='ArrowLeft'&&dx===0){dx=-20;dy=0;}else if(key==='ArrowRight'&&dx===0){dx=20;dy=0;}}document.addEventListener('keydown',changeDir);randomFood();gameLoopInterval=setInterval(()=>{update();draw();},130);<\/script></body></html>`
+    },
+    {
+      id: 4,
+      title: "⚡ FAST CLICKER",
+      description: "Test your reflex. Click as many targets as you can in 10s!",
+      icon: "fa-solid fa-bolt",
+      category: "action",
+      embedCode: `<!DOCTYPE html><html><head><style>body{background:#0b0e1a;display:flex;justify-content:center;align-items:center;height:100vh;font-family:monospace;}div{text-align:center;background:#11162b;padding:30px;border-radius:40px;}#target{width:120px;height:120px;background:#ff5e7c;border-radius:50%;margin:20px auto;cursor:pointer;transition:0.05s;line-height:120px;font-weight:bold;color:white;font-size:1.8rem;}</style></head><body><div><h2>⚡ FAST CLICKER</h2><div id='target'>👆</div><p>Score: <span id='score'>0</span></p><p id='timer'>Time: 10s</p><button id='resetBtn'>Play Again</button></div><script>let score=0,timeLeft=10,active=true,timerInterval;const scoreSpan=document.getElementById('score'),timerSpan=document.getElementById('timer'),targetDiv=document.getElementById('target');function updateTarget(){if(!active)return;score++;scoreSpan.innerText=score;targetDiv.style.transform='scale(0.9)';setTimeout(()=>targetDiv.style.transform='scale(1)',80);}function startGame(restart=false){if(timerInterval)clearInterval(timerInterval);score=0;timeLeft=10;active=true;scoreSpan.innerText='0';timerSpan.innerText='Time: 10s';targetDiv.style.background='#ff5e7c';targetDiv.style.cursor='pointer';timerInterval=setInterval(()=>{if(timeLeft<=1){active=false;clearInterval(timerInterval);timerSpan.innerText='Game Over!';targetDiv.style.background='#555';targetDiv.style.cursor='default';}else{timeLeft--;timerSpan.innerText='Time: '+timeLeft+'s';}},1000);}targetDiv.onclick=()=>{if(active)updateTarget();};document.getElementById('resetBtn').onclick=()=>{startGame();};startGame();<\/script></body></html>`
+    },
+    {
+      id: 5,
+      title: "🎯 DART 180",
+      description: "Aim and throw darts. Drag & release to hit the bullseye!",
+      icon: "fa-solid fa-bullseye",
+      category: "skill",
+      embedCode: `<!DOCTYPE html><html><head><style>body{background:#0a0e1c;display:flex;justify-content:center;align-items:center;height:100vh;}canvas{background:#1e253f;border-radius:28px;}</style></head><body><canvas id='dartCanvas' width='500' height='400'></canvas><script>const canvas=document.getElementById('dartCanvas'),ctx=canvas.getContext('2d');let power=0,charging=false,score=0;let targetX=250,targetY=150;function draw(){ctx.clearRect(0,0,500,400);ctx.beginPath();ctx.arc(targetX,targetY,30,0,Math.PI*2);ctx.fillStyle='#ffcc44';ctx.fill();ctx.fillStyle='red';ctx.beginPath();ctx.arc(targetX,targetY,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='white';ctx.font='bold 20px monospace';ctx.fillText('Score: '+score,20,50);if(charging){ctx.fillStyle='cyan';ctx.fillRect(20,300,power*3,20);}}canvas.onmousedown=(e)=>{charging=true;power=0;};canvas.onmouseup=(e)=>{if(!charging)return;charging=false;let rect=canvas.getBoundingClientRect(),mouseX=e.clientX-rect.left,mouseY=e.clientY-rect.top;let dist=Math.hypot(mouseX-targetX,mouseY-targetY);let points=Math.max(0,Math.floor(100-dist/3));if(dist<25)points+=50;score+=points;draw();};function chargeLoop(){if(charging){power=Math.min(power+0.8,50);draw();}requestAnimationFrame(chargeLoop);}chargeLoop();draw();<\/script></body></html>`
+    },
+    {
+      id: 6,
+      title: "🕹️ FLAPPY BIRD",
+      description: "Classic flappy style. Click / space to fly between pipes!",
+      icon: "fa-solid fa-dove",
+      category: "arcade",
+      embedCode: `<!DOCTYPE html><html><head><style>body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;}canvas{background:#1b2a3f;}</style></head><body><canvas id='flappyCanvas' width='500' height='400'></canvas><script>const canvas=document.getElementById('flappyCanvas'),ctx=canvas.getContext('2d');let birdY=180,velocity=0,gravity=0.25,jump=-5,pipes=[],frame=0,score=0,gameActive=true;function jumpBird(){if(gameActive){velocity=jump;}}canvas.addEventListener('click',jumpBird);document.addEventListener('keydown',(e)=>{if(e.code==='Space'){e.preventDefault();jumpBird();}});function update(){if(!gameActive)return;velocity+=gravity;birdY+=velocity;if(birdY<=0){birdY=0;velocity=0;}if(birdY>=370){gameActive=false;}frame++;if(frame%90===0){pipes.push({x:500,width:40,gapY:Math.random()*180+100});}for(let i=0;i<pipes.length;i++){pipes[i].x-=3;}pipes=pipes.filter(p=>p.x+40>0);for(let p of pipes){if(30+20>p.x && 30<p.x+40 && (birdY-15<p.gapY || birdY+15>p.gapY+90)){gameActive=false;}if(p.x+40===30)score++;}ctx.fillStyle='#235b4a';ctx.fillRect(0,0,500,400);ctx.fillStyle='#f1c40f';ctx.fillRect(30,birdY-15,20,30);for(let p of pipes){ctx.fillStyle='#2ecc71';ctx.fillRect(p.x,0,40,p.gapY);ctx.fillRect(p.x,p.gapY+90,40,400);}ctx.fillStyle='white';ctx.font='bold 20px monospace';ctx.fillText('Score: '+score,20,50);if(!gameActive){ctx.fillStyle='red';ctx.fillText('GAME OVER - Click R',170,180);}}function gameLoop(){update();requestAnimationFrame(gameLoop);}gameLoop();document.addEventListener('keydown',(e)=>{if(e.code==='KeyR'&&!gameActive){birdY=180;velocity=0;gameActive=true;pipes=[];score=0;}});<\/script></body></html>`
+    }
+  ];
+
+  let currentGames = [...GAMES];
+  const gamesGrid = document.getElementById('gamesGrid');
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const gameCounterSpan = document.getElementById('gameCounter');
+
+  function renderGames() {
+    if (!gamesGrid) return;
+    if (currentGames.length === 0) {
+      gamesGrid.innerHTML = `<div class="no-results"><i class="fas fa-ban"></i> No games found — try a different keyword!</div>`;
+      gameCounterSpan.innerText = `0 games`;
+      return;
+    }
+    gameCounterSpan.innerText = `${currentGames.length} game${currentGames.length !== 1 ? 's' : ''}`;
+    gamesGrid.innerHTML = currentGames.map(game => `
+      <div class="game-card" data-game-id="${game.id}">
+        <div class="game-preview">
+          <i class="${game.icon} fa-3x" style="color: #8f9eff;"></i>
+        </div>
+        <div class="game-info">
+          <h3>${game.title}</h3>
+          <p>${game.description}</p>
+          <div class="play-btn"><i class="fas fa-play"></i> Play Now</div>
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const id = parseInt(card.getAttribute('data-game-id'));
+        const game = GAMES.find(g => g.id === id);
+        if (game) openGameModal(game);
+      });
+    });
+  }
+
+  function openGameModal(game) {
+    const modal = document.getElementById('gameModal');
+    const modalTitle = document.getElementById('modalGameTitle');
+    const iframe = document.getElementById('gameIframe');
+    modalTitle.innerText = game.title;
+    iframe.srcdoc = game.embedCode;
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('gameModal');
+    const iframe = document.getElementById('gameIframe');
+    modal.style.display = 'none';
+    iframe.srcdoc = "<html><body style='background:#0b0f1c;'></body></html>";
+  }
+
+  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => {
+    const modal = document.getElementById('gameModal');
+    if (e.target === modal) closeModal();
+  });
+
+  function filterGames() {
+    const query = searchInput.value.toLowerCase().trim();
+    if (query === "") {
+      currentGames = [...GAMES];
+    } else {
+      currentGames = GAMES.filter(game => game.title.toLowerCase().includes(query) || game.description.toLowerCase().includes(query) || game.category.includes(query));
+    }
+    renderGames();
+  }
+
+  searchBtn.addEventListener('click', filterGames);
+  searchInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') filterGames(); });
+
+  renderGames();
+</script>
+</body>
+</html>
